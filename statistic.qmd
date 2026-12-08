@@ -87,7 +87,7 @@ $$
 D_{x+c} = D_{x} \\
 sd_{x+c} = sd_{x}
 $$
-причина такого поведения в том, что форма распределения не меняется, а меняется лишь его смещение (влево или вправо)
+причина такого поведения в том, что форма распределения не меняется, а меняется лишь его смещение (влево или вправо) \
 * если каждое значение умножить на число, то изменчивость данных увеличится, а значит и стандартное отклонение изменится в то же число раз
 $$
 sd_{x+c} = sd_{x} * c \\
@@ -97,4 +97,109 @@ $$
 
 ### Квартили распределения
 
-**Квантили** - такие значения признака, которые делят упорядоченные данные на некоторое число равных частей. Среди них выделяются **квартили** - это такие три точки, которые делят данные на 4 равные части. Исользуя квартили можно построить график box plot.
+**Квантили** - такие значения признака, которые делят упорядоченные данные на некоторое число равных частей. Среди них выделяются **квартили** - это такие три точки, которые делят данные на 4 равные части. Исользуя квартили можно построить график box plot. \
+
+```{python}
+#| echo: false
+#| fig-cap: "Пример графика Boxplot"
+#| fig-align: center
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+np.random.seed(42)
+data = [np.random.normal(10, 2, 50), 
+        np.random.normal(13, 3, 50), 
+        np.random.normal(11, 1.5, 50)]
+
+plt.figure(figsize=(6, 4))
+plt.boxplot(data, label=['Группа А', 'Группа Б', 'Группа В'], patch_artist=True)
+plt.ylabel('Значение показателя')
+plt.title('Распределение по группам')
+plt.show()
+```
+
+Центр ящика - медиана или второй квартиль. Нижняя граница ящика - это первый квартиль, верхняя - третий. Расстояние между первым квартилем и третьим называют межквартильным размахом. Чем шире ящик и больше межквартильный размах, тем больше вариативность нашего признака. Полтора размахе вверх и вниз от 3го и первого квартилей соответственно - границы "усов" графика. Те значения, которые больше верхней границы и меньше нижней - обозначаются точками. \
+
+### Нормальное распределение
+
+**Нормальное распределение** - унимодальное и симмтеричное. Отколнения от среднего значения подчиняются определенному вероятностному закону.
+
+```{python}
+#| echo: false
+#| fig-cap: "Нормальное распределение и правило трёх сигм"
+#| fig-align: center
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Параметры стандартного нормального распределения (среднее = 0, сигма = 1)
+mu = 0
+sigma = 1
+x = np.linspace(mu - 4*sigma, mu + 4*sigma, 1000)
+y = (1 / (sigma * np.sqrt(2 * np.pi))) * np.exp(-0.5 * ((x - mu) / sigma)**2)
+
+fig, ax = plt.subplots(figsize=(9, 4.8))
+
+# Основная кривая
+ax.plot(x, y, color='#1f4e78', linewidth=2.5)
+
+# Закрашивание зон по сигмам
+# 1 сигма (68.2%)
+x1 = np.linspace(-1, 1, 300)
+ax.fill_between(x1, (1/np.sqrt(2*np.pi))*np.exp(-0.5*x1**2), color='#4e79a7', alpha=0.45)
+
+# 2 сигмы (оставшиеся края до 95.4%)
+x2_left = np.linspace(-2, -1, 150)
+x2_right = np.linspace(1, 2, 150)
+ax.fill_between(x2_left, (1/np.sqrt(2*np.pi))*np.exp(-0.5*x2_left**2), color='#76b7b2', alpha=0.45)
+ax.fill_between(x2_right, (1/np.sqrt(2*np.pi))*np.exp(-0.5*x2_right**2), color='#76b7b2', alpha=0.45)
+
+# 3 сигмы (оставшиеся края до 99.7%)
+x3_left = np.linspace(-3, -2, 150)
+x3_right = np.linspace(2, 3, 150)
+ax.fill_between(x3_left, (1/np.sqrt(2*np.pi))*np.exp(-0.5*x3_left**2), color='#edc948', alpha=0.55)
+ax.fill_between(x3_right, (1/np.sqrt(2*np.pi))*np.exp(-0.5*x3_right**2), color='#edc948', alpha=0.55)
+
+# Вертикальные пунктирные линии границ
+for i in range(-3, 4):
+    yi = (1 / np.sqrt(2 * np.pi)) * np.exp(-0.5 * i**2)
+    ax.vlines(i, 0, yi, color='#333333', linestyle='--', linewidth=1, alpha=0.7)
+
+# Подписи процентов внутри областей (доли каждой зоны)
+ax.text(-0.5, 0.16, '34.1%', ha='center', va='center', fontsize=11, fontweight='bold', color='#112b45')
+ax.text(0.5, 0.16, '34.1%', ha='center', va='center', fontsize=11, fontweight='bold', color='#112b45')
+ax.text(-1.5, 0.05, '13.6%', ha='center', va='center', fontsize=10, fontweight='bold', color='#1e4d49')
+ax.text(1.5, 0.05, '13.6%', ha='center', va='center', fontsize=10, fontweight='bold', color='#1e4d49')
+ax.text(-2.45, 0.012, '2.1%', ha='center', va='center', fontsize=9, fontweight='bold', color='#665200')
+ax.text(2.45, 0.012, '2.1%', ha='center', va='center', fontsize=9, fontweight='bold', color='#665200')
+
+# Стрелки и подписи общих интервалов (68.2%, 95.4%, 99.7%)
+arrow_props = dict(arrowstyle='<->', color='#222222', lw=1.2)
+ax.annotate('', xy=(-1, 0.43), xytext=(1, 0.43), arrowprops=arrow_props)
+ax.text(0, 0.44, '68.2% (±1σ)', ha='center', va='bottom', fontsize=10, fontweight='bold')
+
+ax.annotate('', xy=(-2, 0.49), xytext=(2, 0.49), arrowprops=arrow_props)
+ax.text(0, 0.50, '95.4% (±2σ)', ha='center', va='bottom', fontsize=10, fontweight='bold')
+
+ax.annotate('', xy=(-3, 0.55), xytext=(3, 0.55), arrowprops=arrow_props)
+ax.text(0, 0.56, '99.7% (±3σ)', ha='center', va='bottom', fontsize=10, fontweight='bold')
+
+# Настройка нижней шкалы (ось X)
+ticks = [-3, -2, -1, 0, 1, 2, 3]
+labels = [r'\(\mu - 3\sigma\)', r'\(\mu - 2\sigma\)', r'\(\mu - 1\sigma\)', r'\(\mu\)', 
+          r'\(\mu + 1\sigma\)', r'\(\mu + 2\sigma\)', r'\(\mu + 3\sigma\)']
+ax.set_xticks(ticks)
+ax.set_xticklabels(labels, fontsize=11)
+
+# Оформление осей и рамок
+ax.set_ylim(0, 0.63)
+ax.set_xlim(-3.7, 3.7)
+ax.set_yticks([]) # Убираем шкалу Y, чтобы не перегружать рисунок
+ax.spines['top'].set_visible(False)
+ax.spines['right'].set_visible(False)
+ax.spines['left'].set_visible(False)
+
+plt.tight_layout()
+plt.show()
+```
