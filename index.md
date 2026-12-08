@@ -6,7 +6,9 @@ title: "Data journey"
 
 ## 📚 Оглавление
 
-- **[SQL](sql.html)**: Реляционные базы данных на примере PostgreSQL.
+- **[SQL](sql.html)**: SQL. Вводная часть.
+- **[SQL.Advanced](sql_advanced.html)**: SQL. Продвинутый.
+- **[SQL.Подготовка_к_собеседованию](sql_interview.html)**: SQL. Подготовка к собеседованию.
 - **[Pandas](pandas.html)**: Очистка, преобразование и анализ данных с помощью Pandas.
 - **[Statistic](statistic.html)**: Основы статистики.
 

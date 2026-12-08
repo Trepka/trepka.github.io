@@ -10,7 +10,13 @@ website:
         text: Home
       - href: sql.md
         text: SQL
+      - href: sql_advanced.qmd
+        text: Pandas
+      - href: sql_interview.md.qmd
+        text: Pandas
       - href: pandas.qmd
+        text: Pandas
+      - href: statistic.qmd
         text: Pandas
 
 format:
