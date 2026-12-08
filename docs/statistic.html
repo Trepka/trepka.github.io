@@ -179,6 +179,7 @@ window.Quarto = {
   <li><a href="#меры-изменчивости" id="toc-меры-изменчивости" class="nav-link" data-scroll-target="#меры-изменчивости">Меры изменчивости</a></li>
   <li><a href="#квартили-распределения" id="toc-квартили-распределения" class="nav-link" data-scroll-target="#квартили-распределения">Квартили распределения</a></li>
   <li><a href="#нормальное-распределение" id="toc-нормальное-распределение" class="nav-link" data-scroll-target="#нормальное-распределение">Нормальное распределение</a></li>
+  <li><a href="#центральная-предельная-теорема" id="toc-центральная-предельная-теорема" class="nav-link" data-scroll-target="#центральная-предельная-теорема">Центральная предельная теорема</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -264,7 +265,7 @@ D_{x*c} = D_{x} * c^2 \text{, так как sd - это корень из дис
 <h3 class="anchored" data-anchor-id="квартили-распределения">Квартили распределения</h3>
 <p><strong>Квантили</strong> - такие значения признака, которые делят упорядоченные данные на некоторое число равных частей. Среди них выделяются <strong>квартили</strong> - это такие три точки, которые делят данные на 4 равные части. Исользуя квартили можно построить график box plot.<br>
 </p>
-<div id="4913c29c" class="cell" data-execution_count="1">
+<div id="09908572" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -280,16 +281,25 @@ D_{x*c} = D_{x} * c^2 \text{, так как sd - это корень из дис
 <section id="нормальное-распределение" class="level3">
 <h3 class="anchored" data-anchor-id="нормальное-распределение">Нормальное распределение</h3>
 <p><strong>Нормальное распределение</strong> - унимодальное и симмтеричное. Отколнения от среднего значения подчиняются определенному вероятностному закону.</p>
-<div id="ba24e2dd" class="cell" data-execution_count="2">
+<div id="4d4741dd" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="statistic_files/figure-html/cell-3-output-1.png" width="849" height="451" class="figure-img"></p>
+<p><img src="statistic_files/figure-html/cell-3-output-1.png" width="854" height="451" class="figure-img"></p>
 <figcaption>Нормальное распределение и правило трёх сигм</figcaption>
 </figure>
 </div>
 </div>
 </div>
+<p><strong>z-стандартизация</strong> - такое преобразование данных при котором <span class="math inline">\(M_{z} = 0\)</span>, а D=1 <span class="math display">\[
+z_{i} = \frac{z_{i} - \bar{x}}{\sigma_{x}}
+\]</span> из каждого наблюдения отнимаем среднее и делим на величину стандартного отклонения.<br>
+</p>
+<p>Правило трех сигм:<br>
+* <span class="math inline">\(M_{x}\pm\sigma \approx 68\)</span>% наблюдений * <span class="math inline">\(M_{x}\pm 2*\sigma \approx 85\)</span>% наблюдений * <span class="math inline">\(M_{x}\pm 3*\sigma \approx 100\)</span>% наблюдений</p>
+</section>
+<section id="центральная-предельная-теорема" class="level3">
+<h3 class="anchored" data-anchor-id="центральная-предельная-теорема">Центральная предельная теорема</h3>
 
 
 </section>

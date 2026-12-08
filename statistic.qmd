@@ -187,8 +187,8 @@ ax.text(0, 0.56, '99.7% (±3σ)', ha='center', va='bottom', fontsize=10, fontwei
 
 # Настройка нижней шкалы (ось X)
 ticks = [-3, -2, -1, 0, 1, 2, 3]
-labels = [r'\(\mu - 3\sigma\)', r'\(\mu - 2\sigma\)', r'\(\mu - 1\sigma\)', r'\(\mu\)', 
-          r'\(\mu + 1\sigma\)', r'\(\mu + 2\sigma\)', r'\(\mu + 3\sigma\)']
+labels = [r'$\mu - 3\sigma$', r'$\mu - 2\sigma$', r'$\mu - 1\sigma$', r'$\mu$', 
+          r'$\mu + 1\sigma$', r'$\mu + 2\sigma$', r'$\mu + 3\sigma$']
 ax.set_xticks(ticks)
 ax.set_xticklabels(labels, fontsize=11)
 
@@ -203,3 +203,17 @@ ax.spines['left'].set_visible(False)
 plt.tight_layout()
 plt.show()
 ```
+
+**z-стандартизация** - такое преобразование данных при котором $M_{z} = 0$, а D=1
+$$
+z_{i} = \frac{z_{i} - \bar{x}}{\sigma_{x}}
+$$
+из каждого наблюдения отнимаем среднее и делим на величину стандартного отклонения. \
+
+Правило трех сигм: \
+* $M_{x}\pm\sigma \approx 68$% наблюдений
+* $M_{x}\pm 2*\sigma \approx 85$% наблюдений
+* $M_{x}\pm 3*\sigma \approx 100$% наблюдений
+
+### Центральная предельная теорема
+
