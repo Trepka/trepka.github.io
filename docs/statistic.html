@@ -74,6 +74,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -170,6 +199,14 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="меры-центральной-тенденции" class="level3">
 <h3 class="anchored" data-anchor-id="меры-центральной-тенденции">Меры центральной тенденции</h3>
+<p><strong>Гистограмма частот</strong> - показывает форму распределения нашего количественного признака.<br>
+Меры центральной тенденции отвечают на вопрос насколько в принципе большие значения принимает наша переменная.<br>
+<strong>Мода (mode)</strong> - значение признака, которое встречается максимально часто (например ее хорошо иллюстрирует график dot plot). Значений моды может быть несколько, если несколько признаков в выборке попадаются равновероятно.<br>
+<strong>Медиана</strong> - значение признака, которое делит упорядоченное значение признака, пополам.<br>
+<strong>Среднее значение</strong> - сумма всех значений признако деленное на число элементов.<br>
+<span class="math inline">\(\bar{x}\)</span> - среднее значение выборки<br>
+<span class="math inline">\(\mu\)</span> - среднее значение ГС<br>
+</p>
 
 
 </section>
