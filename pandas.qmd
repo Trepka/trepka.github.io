@@ -16,4 +16,3 @@ customer = pd.read_csv('data/Customer.csv', delimiter='\t')
 
 customer.head(5)
 ```
-

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Statistic – Data Analysis Journey</title>
+<title>statistic – Data Analysis Journey</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -100,15 +100,15 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./sql.html"> 
-<span class="menu-text">SQL</span></a>
+<span class="menu-text">SQL basic</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./sql_advanced.qmd"> 
-<span class="menu-text">Pandas</span></a>
+<span class="menu-text">SQL advanced</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./sql_interview.md.qmd"> 
-<span class="menu-text">Pandas</span></a>
+<span class="menu-text">SQL interview questions</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./pandas.html"> 
@@ -116,7 +116,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./statistic.html" aria-current="page"> 
-<span class="menu-text">Pandas</span></a>
+<span class="menu-text">Statistic</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -142,25 +142,9 @@ ul.task-list li input[type="checkbox"] {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
-
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Statistic</h1>
-</div>
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
 
 
-
-<div class="quarto-title-meta">
-
-    
-  
-    
-  </div>
-  
-
-
-</header>
 
 
 <section id="основы-статистики" class="level1">
@@ -169,6 +153,7 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="anchored" data-anchor-id="генеральная-совокупность-и-выборка">Генеральная совокупность и выборка</h3>
 <p><strong>Генеральная совокупность</strong> - множество всех тех объектов, относительно которых мы хотели бы делать выводы в рамках исследования проблемы (например если исследуем новое лекарство, то все пациенты страдающие недугом составляют ГС)</p>
 <p><strong>Выборка</strong> - часть ГС, исследование которой транслируется на всю ГС. Выборка должна отражать свойства ГС.</p>
+<p>Формирование выборки: * <strong>простая случайная выборка (simple random sample)</strong> - случайно выбираем элемент ГС. При увеличении объема выборки, она начинает напоминать ГС по своим характеристикам; * <strong>стратифицированная выборка (stratified sample)</strong> - перед тем как извлекать элементы ГС делим ГС на несколько групп. Например сначала делим ГС на мужчин и женщин, а затем из каждоый группы берем берем случайный набор элементов; * <strong>групповая выборка (cluster sample)</strong> - делим ГС на кластеры, но очень похожие друг на друга, а затем берем только несколько кластеров и из каждого извлекаем случайный набор элементов.</p>
 
 
 </section>

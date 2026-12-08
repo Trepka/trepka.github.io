@@ -9,15 +9,15 @@ website:
       - href: index.md
         text: Home
       - href: sql.md
-        text: SQL
+        text: SQL basic
       - href: sql_advanced.qmd
-        text: Pandas
+        text: SQL advanced
       - href: sql_interview.md.qmd
-        text: Pandas
+        text: SQL interview questions
       - href: pandas.qmd
         text: Pandas
       - href: statistic.qmd
-        text: Pandas
+        text: Statistic
 
 format:
   html:
